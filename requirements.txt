@@ -1,0 +1,7 @@
+flask
+pdfplumber
+python-docx
+python-pptx
+psycopg2-binary
+requests
+python-dotenv

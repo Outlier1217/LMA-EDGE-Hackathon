@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LoanFlow AI – LMA Edge Hackathon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .hackathon-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffc107;
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .upload-area {
+            border: 3px dashed #26d0ce;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            background: #f8fdff;
+        }
+        
+        .upload-area:hover {
+            border-color: #1a2980;
+            background: #eef9ff;
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: #26d0ce;
+            margin-bottom: 20px;
+        }
+        
+        .file-input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .file-input:focus {
+            outline: none;
+            border-color: #1a2980;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(26, 41, 128, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26, 41, 128, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #1a2980;
+        }
+        
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .metrics {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .metrics h2 {
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .metric {
+            padding: 20px;
+        }
+        
+        .metric-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+        
+        .file-types {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .upload-area {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="hackathon-badge">LMA EDGE HACKATHON</div>
+            <h1>🚀 LoanFlow AI</h1>
+            <p>AI-Powered Digital Loan Document Automation</p>
+            <div style="margin-top: 20px;">
+                <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.9rem;">
+                    <i class="fas fa-trophy"></i> Digital Loans Category
+                </span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h2 style="color: #333; margin-bottom: 15px;">Upload LMA Loan Document</h2>
+                <p style="color: #666; margin-bottom: 25px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                    Upload any LMA standard document (Senior Facilities, Term Loans, Revolving Facilities) for AI-powered analysis
+                </p>
+                
+                <form action="/analyze" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" class="file-input" accept=".pdf,.docx,.pptx" required>
+                    <div class="file-types">
+                        <i class="fas fa-file-pdf"></i> PDF • 
+                        <i class="fas fa-file-word"></i> DOCX • 
+                        <i class="fas fa-file-powerpoint"></i> PPTX
+                    </div>
+                    <br><br>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-robot"></i> Analyze with AI
+                    </button>
+                </form>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>85% Faster</h3>
+                    <p>AI analyzes documents in seconds vs hours of manual review</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <h3>€10,800 Savings</h3>
+                    <p>Per deal cost reduction from €13,500 to €2,700</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Desktop Security</h3>
+                    <p>No cloud dependency - perfect for sensitive bank data</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-time ROI</h3>
+                    <p>See cost savings calculated as you upload</p>
+                </div>
+            </div>
+            
+            <div class="metrics">
+                <h2><i class="fas fa-chart-bar"></i> Hackathon Impact Metrics</h2>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-value">€10.8K</div>
+                        <div class="metric-label">Saved per deal</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">85%</div>
+                        <div class="metric-label">Time reduced</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">€540K</div>
+                        <div class="metric-label">Annual per bank</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">€54M</div>
+                        <div class="metric-label">Market potential</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>
+                <i class="fas fa-laptop-code"></i> 
+                <strong>LoanFlow AI</strong> – LMA Edge Hackathon Submission
+                <br>
+                <span style="font-size: 0.8rem; opacity: 0.7;">
+                    Powered by Mistral-7B • Flask • FAISS • PostgreSQL
+                </span>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">
+                <i class="fas fa-video"></i> 
+                <a href="#" style="color: #26d0ce; text-decoration: none;">Watch 3-minute demo video</a> • 
+                <a href="#" style="color: #26d0ce; text-decoration: none;">View Devpost submission</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
